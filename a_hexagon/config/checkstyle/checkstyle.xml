@@ -1,0 +1,245 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  ╔═══════════════════════════════════════════════════════════════════════╗
+  ║              CHECKSTYLE KURALLARI — KAPSAMLI ÖRNEK                   ║
+  ║  Her kural yorum satırlarıyla açıklanmıştır.                        ║
+  ║  30 kural: Naming, Import, Size, Whitespace, Block, Coding,         ║
+  ║            Design, Annotation, Javadoc, Miscellaneous               ║
+  ╚═══════════════════════════════════════════════════════════════════════╝
+-->
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="warning"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         CHECKER-SEVİYE KURALLAR (dosya bazlı, TreeWalker dışında)
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- KURAL 1: Satır uzunluğu
+         Bir satır en fazla 100 karakter olabilir.
+         Javadoc URL ve import satırları ignore edilir (değiştirmek tehlikeli). -->
+    <module name="LineLength">
+        <property name="max" value="100"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a]+ href|^ *\* *[^ ]+$"/>
+    </module>
+
+    <!-- KURAL 2: Dosya sonunda newline
+         Her dosya boş satırla (newline karakteriyle) bitmelidir.
+         POSIX standardı: tüm text dosyaları \n ile biter. -->
+    <module name="NewlineAtEndOfFile"/>
+
+    <!-- KURAL 3: Dosyada tab karakteri yasak
+         Girinti için space kullanılmalı, tab değil.
+         eachLine: her satırı kontrol eder (sadece başlangıcı değil). -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!-- KURAL 4: Dosya uzunluğu
+         Tek dosya en fazla 500 satır olabilir.
+         Daha uzun dosyalar genelde God Class belirtisidir. -->
+    <module name="FileLength">
+        <property name="max" value="700"/>
+    </module>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <module name="TreeWalker">
+
+        <!-- ─────────────────────────────────────────────────────────────
+             NAMING (İsimlendirme) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 5: Tür isimleri UpperCamelCase
+             Sınıf, interface, enum, annotation adları: MyClass, OrderService
+             Pattern: ^[A-Z][a-zA-Z0-9]*$ -->
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="Tür ismi ''{0}'' UpperCamelCase olmalı: ''^[A-Z][a-zA-Z0-9]*$''"/>
+        </module>
+
+        <!-- KURAL 6: Metod isimleri lowerCamelCase
+             Metod adları küçük harfle başlar: getName(), calculateTotal()
+             Pattern: ^[a-z][a-zA-Z0-9]*$ -->
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- KURAL 7: Parametre isimleri lowerCamelCase
+             Metod parametreleri: void process(String inputData) -->
+        <module name="ParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- KURAL 8: Yerel değişkenler lowerCamelCase
+             Local variables: int itemCount = 0; -->
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- KURAL 9: Sabit değerler UPPER_SNAKE_CASE
+             static final alanlar: MAX_SIZE, DEFAULT_TIMEOUT
+             Pattern: ^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$ -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+
+        <!-- KURAL 10: Üye değişken isimleri lowerCamelCase
+             Instance field: private String userName; -->
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- KURAL 11: Paket ismi tamamen küçük harf
+             Package: com.example.tooling (büyük harf / alt çizgi yasak) -->
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             IMPORT KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 12: Star import yasak
+             import java.util.* → YASAK
+             import java.util.List → DOĞRU
+             Hangi sınıfların kullanıldığı açıkça belli olmalı. -->
+        <module name="AvoidStarImport"/>
+
+        <!-- KURAL 13: Kullanılmayan import yasak
+             Kodu kirleten gereksiz import satırları kaldırılmalı. -->
+        <module name="UnusedImports"/>
+
+        <!-- KURAL 14: Tekrarlı import yasak
+             Aynı sınıf iki kez import edilmişse hata verir. -->
+        <module name="RedundantImport"/>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             SIZE (Boyut) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 15: Metod uzunluğu
+             Bir metod en fazla 50 satır olabilir.
+             Uzun metod = okunabilirlik ve test zorluğu. -->
+        <module name="MethodLength">
+            <property name="max" value="50"/>
+        </module>
+
+        <!-- KURAL 16: Parametre sayısı
+             Bir metod en fazla 5 parametre alabilir.
+             Daha fazlası → Builder veya DTO kullan. -->
+        <module name="ParameterNumber">
+            <property name="max" value="5"/>
+        </module>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             WHITESPACE (Boşluk) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 17: Operatörler etrafında boşluk
+             x=1    → YANLIŞ
+             x = 1  → DOĞRU
+             +, -, =, ==, &&, || vb. etrafında boşluk olmalı. -->
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+        </module>
+
+        <!-- KURAL 18: Generic'lerde boşluk
+             List <String>  → YANLIŞ
+             List<String>   → DOĞRU
+             Generic parametreden önce boşluk olmamalı. -->
+        <module name="GenericWhitespace"/>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             BLOCK (Blok) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 19: Her zaman süslü parantez kullan
+             if (x) return;        → YANLIŞ (brace yok)
+             if (x) { return; }    → DOĞRU
+             Tek satırlık if/else/for/while/do için bile brace zorunlu. -->
+        <module name="NeedBraces"/>
+
+        <!-- KURAL 20: Sol brace aynı satırda (K&R stili)
+             if (x)
+             {                     → YANLIŞ
+             if (x) {              → DOĞRU
+             Sınıf, metod, if, for, while, do, switch hepsi aynı satırda. -->
+        <module name="LeftCurly"/>
+
+        <!-- KURAL 21: Sağ brace kendi satırında
+             } else { içindeki } kendi satırında değilse sorun.
+             Ama else, catch, finally aynı satırda kalır: } else { -->
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+        </module>
+
+        <!-- KURAL 22: Boş blok yasak
+             catch (Exception e) {}  → YANLIŞ (gövde boş)
+             En azından yorum olmalı: // intentionally empty -->
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             CODING (Kodlama) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 23: Satırda tek statement
+             int x = 1; int y = 2;  → YANLIŞ (2 statement, 1 satır)
+             Her statement ayrı satırda olmalı. -->
+        <module name="OneStatementPerLine"/>
+
+        <!-- KURAL 24: equals() override edildiyse hashCode() da olmalı
+             HashMap doğru çalışması için ikisi birlikte olmalıdır.
+             Biri varsa diğeri de olmalı — aksi halde ClassCastException riski. -->
+        <module name="EqualsHashCode"/>
+
+        <!-- KURAL 25: String karşılaştırmada equals kullan
+             if (str == "hello") → YANLIŞ (referans karşılaştırma)
+             if (str.equals("hello")) → DOĞRU (değer karşılaştırma)
+             NOT: == ile null check hariç. -->
+        <module name="StringLiteralEquality"/>
+
+        <!-- KURAL 26: switch-case'de default branch zorunlu
+             default olmayan switch: some case'lerin atlanma riski.
+             Her switch'te default veya throw olmalı. -->
+        <module name="MissingSwitchDefault"/>
+
+        <!-- KURAL 27: switch-case fall-through yasak
+             case 1: doSomething();
+             case 2: doOther();     → YANLIŞ (break yok, fall-through!)
+             Her case bloğu break/return/throw ile bitmeli. -->
+        <module name="FallThrough"/>
+
+        <!-- KURAL 28: Magic number yasak
+             if (count > 42) → YANLIŞ, 42 nedir?
+             static final int MAX_RETRIES = 42; → DOĞRU
+             -1, 0, 1, 2 izin verilen sayılar (ignoreNumbers). -->
+        <module name="MagicNumber">
+            <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+            <property name="ignoreAnnotation" value="true"/>
+        </module>
+
+        <!-- ─────────────────────────────────────────────────────────────
+             DESIGN (Tasarım) KURALLARI
+             ───────────────────────────────────────────────────────────── -->
+
+        <!-- KURAL 29: Utility sınıfında constructor private olmalı
+             Math.abs() gibi sadece static metod içeren sınıflar
+             new ile oluşturulamamalı → private constructor zorunlu. -->
+        <module name="HideUtilityClassConstructor"/>
+
+        <!-- KURAL 30: Bir dosyada tek top-level sınıf
+             MyClass.java içinde sadece MyClass olabilir.
+             İkinci bir public class → ayrı dosyaya taşınmalı. -->
+        <module name="OneTopLevelClass"/>
+
+    </module>
+</module>

@@ -1,0 +1,44 @@
+// ============================================================
+// Spotless kuralları — build.gradle'dan apply from: ile çağrılır
+// Tüm kurallar burada tanımlanır, build.gradle sadece referans verir
+// ============================================================
+
+spotless {
+    java {
+        target 'src/**/*.java'
+        googleJavaFormat('1.19.2')
+        removeUnusedImports()
+        importOrder('java', 'javax', 'com', '')
+        toggleOffOn()
+
+        // ──────────────────────────────────────────────────
+        // KURAL 1: Ardışık boş satırları teke indir
+        // ──────────────────────────────────────────────────
+        replaceRegex 'maxOneBlankLine', '\\n{3,}', '\n\n'
+
+        // ──────────────────────────────────────────────────
+        // KURAL 2: Satır sonundaki boşlukları temizle
+        // ──────────────────────────────────────────────────
+        replaceRegex 'noTrailingWhitespace', '(?m)[ \\t]+$', ''
+
+        // ──────────────────────────────────────────────────
+        // KURAL 3: Tab → 2 boşluk
+        // ──────────────────────────────────────────────────
+        replace 'tabToSpaces', '\t', '  '
+
+        // ──────────────────────────────────────────────────
+        // KURAL 4: Dosya sonunu normalize et (\n\n)
+        // ──────────────────────────────────────────────────
+        custom 'endWithNewline', { source ->
+            source.stripTrailing() + '\n\n'
+        }
+
+        // ──────────────────────────────────────────────────
+        // KURAL 5: Dosya başındaki gereksiz boş satırları kaldır
+        // ──────────────────────────────────────────────────
+        replaceRegex 'noLeadingBlankLines', '\\A\\s*\\n(package)', '$1'
+
+        // Kural içeriği değiştiğinde bu sayıyı artır (cache geçersizleştirme)
+        bumpThisNumberIfACustomStepChanges(2)
+    }
+}

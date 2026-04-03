@@ -1,0 +1,1990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════════════╗
+  ║           CHECKSTYLE 10.x — TÜM MODULE ADLARI REFERANS DOSYASI            ║
+  ║                                                                            ║
+  ║  Bu dosya ÇALIŞTIRMAK için değil, REFERANS olarak tutulur.                 ║
+  ║  Aktif kural seti: config/checkstyle/checkstyle.xml                        ║
+  ║                                                                            ║
+  ║  Kaynak: https://checkstyle.org/checks.html (v13.4.0)                     ║
+  ║                                                                            ║
+  ║  Yapı:                                                                     ║
+  ║    <Checker> → dosya bazlı kurallar (TreeWalker gerektirmez)               ║
+  ║    <TreeWalker> → AST parse gerektiren kurallar (satır/token bazlı)        ║
+  ║                                                                            ║
+  ║  Kategoriler:                                                              ║
+  ║    1.  Checker-Level    (dosya seviyesi)          — 17 modül               ║
+  ║    2.  Naming           (isimlendirme)             — 21 modül               ║
+  ║    3.  Import           (import yönetimi)          —  8 modül               ║
+  ║    4.  Javadoc          (dokümantasyon)            — 22 modül               ║
+  ║    5.  Size             (boyut sınırları)          — 12 modül               ║
+  ║    6.  Whitespace       (boşluk kuralları)         — 15 modül               ║
+  ║    7.  Block Checks     (blok yapısı)              —  7 modül               ║
+  ║    8.  Coding           (kodlama kuralları)        — 55 modül               ║
+  ║    9.  Class Design     (tasarım kuralları)        — 15 modül               ║
+  ║    10. Miscellaneous    (çeşitli)                  — 25 modül               ║
+  ║    11. Holder Checks    (özel)                     —  2 modül               ║
+  ║                                                              TOPLAM: 199+  ║
+  ╚══════════════════════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         1. CHECKER-LEVEL MODÜLLER
+            Dosyanın tamamına bakır. TreeWalker içine konmaz.
+            Her dosyayı düz metin / byte olarak işler.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <!--
+      FileLength
+      ──────────
+      Bir kaynak dosyanın maksimum satır sayısını kontrol eder.
+      Uzun dosyalar genelde God Class belirtisidir.
+      Varsayılan: max=2000
+      Örnek: <property name="max" value="500"/>
+    -->
+    <module name="FileLength">
+        <property name="max" value="700"/>
+    </module>
+
+    <!--
+      FileTabCharacter
+      ──────────────────
+      Kaynak dosyada tab karakteri (\t) olup olmadığını kontrol eder.
+      eachLine=true → her satır ayrı ayrı kontrol edilir (sadece başlangıç değil).
+      eachLine=false → dosyada herhangi bir \t varsa hata verir.
+    -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!--
+      LineLength
+      ──────────
+      Bir satırın maksimum karakter sayısını kontrol eder.
+      ignorePattern: belirtilen regex'e uyan satırlar (import, URL vb.) sayılmaz.
+      Varsayılan: max=80
+    -->
+    <module name="LineLength">
+        <property name="max" value="100"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|^ *\* *[^ ]+$"/>
+    </module>
+
+    <!--
+      NewlineAtEndOfFile
+      ────────────────────
+      Dosyanın bir newline karakteriyle bitmesini zorunlu kılar.
+      POSIX standardı. lineSeparator: lf, crlf, cr, lf_cr_crlf (varsayılan).
+    -->
+    <module name="NewlineAtEndOfFile"/>
+
+    <!--
+      LineEnding
+      ──────────
+      Dosyanın belirli bir satır sonu (line-ending) kullandığını kontrol eder.
+      lineSeparator: lf, crlf, cr, lf_cr_crlf
+      NewlineAtEndOfFile'ın daha kapsamlı versiyonu.
+    -->
+    <!-- <module name="LineEnding">
+        <property name="lineSeparator" value="lf_cr_crlf"/>
+    </module> -->
+
+    <!--
+      OrderedProperties
+      ─────────────────
+      .properties dosyalarındaki anahtarların alfabetik sırada olup olmadığını kontrol eder.
+      Sadece .properties uzantılı dosyalar için geçerli.
+    -->
+    <!-- <module name="OrderedProperties"/> -->
+
+    <!--
+      Translation
+      ───────────
+      Farklı dil .properties dosyalarındaki (messages_en.properties, messages_tr.properties)
+      anahtar tutarlılığını kontrol eder. Eksik çeviri key'leri tespit eder.
+    -->
+    <!-- <module name="Translation"/> -->
+
+    <!--
+      UniqueProperties
+      ────────────────
+      .properties dosyalarında tekrarlanan anahtarları tespit eder.
+    -->
+    <!-- <module name="UniqueProperties"/> -->
+
+    <!--
+      Header
+      ──────
+      Her dosyanın belirli bir başlık satırıyla başlamasını zorunlu kılar.
+      headerFile: karşılaştırılacak başlık dosyasının yolu.
+      characters: farklı davranılacak satır numaraları.
+    -->
+    <!-- <module name="Header">
+        <property name="headerFile" value="config/checkstyle/java.header"/>
+    </module> -->
+
+    <!--
+      RegexpHeader
+      ─────────────
+      Header modülüne benzer, ancak her satır için regex deseni kullanır.
+      headerFile: her satırı regex olan başlık dosyası.
+    -->
+    <!-- <module name="RegexpHeader">
+        <property name="headerFile" value="config/checkstyle/header_regex.txt"/>
+    </module> -->
+
+    <!--
+      MultiFileRegexpHeader
+      ──────────────────────
+      Birden fazla başlık dosyasını regex olarak kontrol eder.
+      headerFiles: virgülle ayrılmış dosya listesi.
+    -->
+    <!-- <module name="MultiFileRegexpHeader"/> -->
+
+    <!--
+      RegexpSingleline
+      ─────────────────
+      Belirtilen regex desenini tek satırda arar (tüm dosya tiplerine uygulanır).
+      format: regex deseni
+      message: ihlal mesajı
+      minimum/maximum: kaç kez eşleşmesi bekleniyor?
+    -->
+    <!-- <module name="RegexpSingleline">
+        <property name="format" value="System\.out\.println"/>
+        <property name="message" value="System.out.println kullanmayın!"/>
+    </module> -->
+
+    <!--
+      RegexpMultiline
+      ────────────────
+      Belirtilen regex desenini çok satırlı modda arar.
+      Satır sonu karakterlerini de içeren kalıpları bulmak için kullanılır.
+    -->
+    <!-- <module name="RegexpMultiline">
+        <property name="format" value="System\.out\.println"/>
+    </module> -->
+
+    <!--
+      RegexpOnFilename
+      ─────────────────
+      Dosya veya klasör adlarının belirtilen regex desenine uymasını kontrol eder.
+      Büyük harf içeren dosya adlarını veya belirli isimleri yasaklamak için kullanılır.
+    -->
+    <!-- <module name="RegexpOnFilename"/> -->
+
+    <!--
+      JavadocPackage
+      ───────────────
+      Her Java paketinin bir package-info.java Javadoc dosyasına sahip olmasını zorunlu kılar.
+    -->
+    <!-- <module name="JavadocPackage"/> -->
+
+    <!--
+      MissingJavadocPackage
+      ──────────────────────
+      package-info.java dosyasında Javadoc yorumu eksikse uyarır.
+    -->
+    <!-- <module name="MissingJavadocPackage"/> -->
+
+    <!--
+      NoCodeInFile
+      ─────────────
+      Dosyada gerçek kod olup olmadığını kontrol eder.
+      Sadece yorum ve boş satırdan oluşan dosyaları tespit eder.
+    -->
+    <!-- <module name="NoCodeInFile"/> -->
+
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TREEWATCHER — Tüm token/AST tabanlı kurallar bu blok içinde yer alır
+         ══════════════════════════════════════════════════════════════════════ -->
+    <module name="TreeWalker">
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             2. NAMING (İsimlendirme) MODÜLLER
+                Tanımlayıcı adlarının belirli bir desene (regex) uyup uymadığını
+                kontrol eder. Varsayılan pattern Java kurallarına uyar.
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          TypeName
+          ─────────
+          Sınıf, interface, enum, annotation adları için kural.
+          Varsayılan: ^[A-Z][a-zA-Z0-9]*$  (UpperCamelCase)
+          YANLIŞ: class myClass  //  DOĞRU: class MyClass
+        -->
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!--
+          MethodName
+          ───────────
+          Metod adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$  (lowerCamelCase)
+          YANLIŞ: GetName()  //  DOĞRU: getName()
+        -->
+        <module name="MethodName"/>
+
+        <!--
+          ParameterName
+          ─────────────
+          Metod parametre adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$  (lowerCamelCase)
+        -->
+        <module name="ParameterName"/>
+
+        <!--
+          LocalVariableName
+          ──────────────────
+          Yerel değişken adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$  (lowerCamelCase)
+          allowOneCharVarInForLoop: for döngüsünde tek karakter izni (i, j, k)
+        -->
+        <module name="LocalVariableName"/>
+
+        <!--
+          LocalFinalVariableName
+          ──────────────────────
+          final olan yerel değişken adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$
+          Bazı stiller final yerel değişkenler için UPPER_SNAKE önerir.
+        -->
+        <!-- <module name="LocalFinalVariableName"/> -->
+
+        <!--
+          ConstantName
+          ─────────────
+          static final alanlara özel kural.
+          Varsayılan: ^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$  (UPPER_SNAKE_CASE)
+          YANLIŞ: static final int maxSize;  //  DOĞRU: static final int MAX_SIZE;
+        -->
+        <module name="ConstantName"/>
+
+        <!--
+          MemberName
+          ───────────
+          Instance (non-static) alan adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$  (lowerCamelCase)
+          YANLIŞ: private String m_name;  //  DOĞRU: private String name;
+        -->
+        <module name="MemberName"/>
+
+        <!--
+          StaticVariableName
+          ───────────────────
+          static (non-final) alan adları için kural. Sabit değil, değişebilen static.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$  (lowerCamelCase)
+        -->
+        <!-- <module name="StaticVariableName"/> -->
+
+        <!--
+          PackageName
+          ───────────
+          Paket adları için kural.
+          Varsayılan: ^[a-z]+(\.[a-zA-Z_][a-zA-Z0-9_]*)*$
+          Sıkı versiyon: ^[a-z]+(\.[a-z][a-z0-9]*)*$  (alt çizgi / büyük harf yok)
+          YANLIŞ: com.Example.My_Package  //  DOĞRU: com.example.tooling
+        -->
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+
+        <!--
+          AbstractClassName
+          ──────────────────
+          Abstract sınıf adlarının belirli bir desene uymasını ve abstract modifier
+          içermesini zorunlu kılar.
+          Varsayılan: ^Abstract.+$  (Abstract ile başlamalı)
+        -->
+        <!-- <module name="AbstractClassName"/> -->
+
+        <!--
+          CatchParameterName
+          ───────────────────
+          catch bloğunun parametre adı için kural.
+          Varsayılan: ^(e|t|ex|[a-z][a-z][a-zA-Z]+)$
+        -->
+        <!-- <module name="CatchParameterName"/> -->
+
+        <!--
+          ClassTypeParameterName
+          ───────────────────────
+          Sınıf generic tip parametre adı için kural. (<T>, <E> gibi)
+          Varsayılan: ^[A-Z]$  (tek büyük harf)
+        -->
+        <!-- <module name="ClassTypeParameterName"/> -->
+
+        <!--
+          InterfaceTypeParameterName
+          ───────────────────────────
+          Interface generic tip parametre adı için kural.
+          Varsayılan: ^[A-Z]$
+        -->
+        <!-- <module name="InterfaceTypeParameterName"/> -->
+
+        <!--
+          MethodTypeParameterName
+          ────────────────────────
+          Metod generic tip parametre adı için kural.
+          Varsayılan: ^[A-Z]$
+        -->
+        <!-- <module name="MethodTypeParameterName"/> -->
+
+        <!--
+          LambdaParameterName
+          ────────────────────
+          Lambda ifadelerinin parametre adları için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$
+        -->
+        <!-- <module name="LambdaParameterName"/> -->
+
+        <!--
+          PatternVariableName
+          ────────────────────
+          Pattern matching değişken adları için kural (Java 16+).
+          if (obj instanceof String text) → "text" için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$
+        -->
+        <!-- <module name="PatternVariableName"/> -->
+
+        <!--
+          RecordComponentName
+          ────────────────────
+          Record bileşen adları için kural (Java 16+).
+          record Point(int x, int y) → x ve y için kural.
+          Varsayılan: ^[a-z][a-zA-Z0-9]*$
+        -->
+        <!-- <module name="RecordComponentName"/> -->
+
+        <!--
+          RecordTypeParameterName
+          ────────────────────────
+          Record generic tip parametre adı için kural.
+          Varsayılan: ^[A-Z]$
+        -->
+        <!-- <module name="RecordTypeParameterName"/> -->
+
+        <!--
+          AbbreviationAsWordInName
+          ─────────────────────────
+          Tanımlayıcılarda ardışık büyük harf sayısını sınırlar (kısaltma kontrolü).
+          allowedAbbreviationLength: kaç ardışık büyük harfe izin veriliyor?
+          YANLIŞ: parseHTML()  //  DOĞRU: parseHtml()
+        -->
+        <!-- <module name="AbbreviationAsWordInName">
+            <property name="allowedAbbreviationLength" value="1"/>
+        </module> -->
+
+        <!--
+          IllegalIdentifierName
+          ──────────────────────
+          Belirtilen regex'e uyan tanımlayıcıları yasaklar.
+          Örnek: record, var, permits gibi soft-keyword ile çakışan adları yakalar.
+        -->
+        <!-- <module name="IllegalIdentifierName"/> -->
+
+        <!--
+          GoogleNonConstantFieldName
+          ───────────────────────────
+          Google Java Style Guide'da tanımlanan non-constant field isimlendirme
+          kuralını uygular. lowerCamelCase zorunlu.
+        -->
+        <!-- <module name="GoogleNonConstantFieldName"/> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             3. IMPORT MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          AvoidStarImport
+          ────────────────
+          import java.util.* gibi wildcard (star) importları yasaklar.
+          excludes: muaf tutulacak paketler (java.io gibi).
+          YANLIŞ: import java.util.*;  //  DOĞRU: import java.util.List;
+        -->
+        <module name="AvoidStarImport"/>
+
+        <!--
+          UnusedImports
+          ─────────────
+          Dosyada hiç kullanılmayan import satırlarını tespit eder.
+          processJavadoc=true: Javadoc @see ve {@link} referansları da sayılır.
+        -->
+        <module name="UnusedImports"/>
+
+        <!--
+          RedundantImport
+          ────────────────
+          Tekrarlanan import satırlarını ve gereksiz java.lang.* importlarını tespit eder.
+          java.lang.String, java.lang.Integer vb. zaten otomatik import edilir.
+        -->
+        <module name="RedundantImport"/>
+
+        <!--
+          AvoidStaticImport
+          ──────────────────
+          static import kullanımını kontrol eder.
+          excludes: muaf tutulacak sınıflar (örn. test framework'leri).
+          YANLIŞ: import static java.lang.Math.PI;
+          DOĞRU: Math.PI (tam nitelikli kullanım) veya sabit olarak tanımla.
+        -->
+        <!-- <module name="AvoidStaticImport"/> -->
+
+        <!--
+          ImportOrder
+          ────────────
+          import gruplarının belirli bir sırada olmasını zorunlu kılar.
+          groups: import grupları, virgülle ayrılmış (java, javax, org, com, ...)
+          separated: gruplar arasında boş satır olmalı mı?
+          option: top/bottom/above/under/inflow
+          YANLIŞ: import com.example sıralama yanlışsa hata.
+        -->
+        <!-- <module name="ImportOrder">
+            <property name="groups" value="java,javax,com,org"/>
+            <property name="separated" value="true"/>
+        </module> -->
+
+        <!--
+          CustomImportOrder
+          ──────────────────
+          Import sıralaması için çok daha esnek ve kapsamlı bir alternatif.
+          Google Java Style veya tamamen özel sıralama tanımlanabilir.
+          customImportOrderRules: STATIC, THIRD_PARTY_PACKAGE, STANDARD_JAVA_PACKAGE, vb.
+        -->
+        <!-- <module name="CustomImportOrder">
+            <property name="customImportOrderRules" value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE"/>
+        </module> -->
+
+        <!--
+          IllegalImport
+          ─────────────
+          Belirtilen paketlerden import yapılmasını yasaklar.
+          illegalPkgs: yasaklanan paketler (varsayılan: sun, sunw).
+          Güvenlik veya taşınabilirlik için iç API importlarını engeller.
+        -->
+        <!-- <module name="IllegalImport">
+            <property name="illegalPkgs" value="sun, com.sun"/>
+        </module> -->
+
+        <!--
+          ImportControl
+          ─────────────
+          Her paket ve dosya için hangi import'lara izin verildiğini tanımlar.
+          file: import kontrol kurallarını içeren XML dosyası.
+          Katmanlı mimari (hexagonal, clean architecture) için idealdir.
+        -->
+        <!-- <module name="ImportControl">
+            <property name="file" value="config/checkstyle/import-control.xml"/>
+        </module> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             4. JAVADOC MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          JavadocMethod
+          ─────────────
+          Metod ve constructor'ların Javadoc yorumlarını kontrol eder.
+          validateThrows: @throws etiketleri kontrol edilsin mi?
+          accessModifiers: hangi erişim seviyelerinde Javadoc zorunlu?
+          Eksik @param, @return, @throws etiketlerini tespit eder.
+        -->
+        <!-- <module name="JavadocMethod">
+            <property name="accessModifiers" value="public"/>
+        </module> -->
+
+        <!--
+          MissingJavadocMethod
+          ─────────────────────
+          Javadoc yorumu olmayan metod/constructor bulur.
+          minLineCount: en az kaç satır olan metodlar için Javadoc zorunlu?
+          scope: public, protected, package, private
+        -->
+        <!-- <module name="MissingJavadocMethod">
+            <property name="scope" value="public"/>
+        </module> -->
+
+        <!--
+          JavadocType
+          ────────────
+          Sınıf, interface, enum, annotation türlerinin Javadoc'unu kontrol eder.
+          Eksik @author, @version etiketlerini tespit eder.
+        -->
+        <!-- <module name="JavadocType"/> -->
+
+        <!--
+          MissingJavadocType
+          ───────────────────
+          Javadoc yorumu olmayan tür tanımlarını bulur (sınıf, interface, enum).
+          scope: public, protected, package, private
+        -->
+        <!-- <module name="MissingJavadocType">
+            <property name="scope" value="public"/>
+        </module> -->
+
+        <!--
+          JavadocVariable
+          ────────────────
+          Değişkenlerin Javadoc yorumuna sahip olması gerektiğini kontrol eder.
+        -->
+        <!-- <module name="JavadocVariable"/> -->
+
+        <!--
+          JavadocStyle
+          ─────────────
+          Javadoc yorumlarının iyi biçimlendirilmiş olmasını kontrol eder.
+          checkFirstSentence: ilk cümle nokta ile bitmeli mi?
+          checkEmptyJavadoc: boş Javadoc bloğu var mı?
+          checkHtml: HTML etiketleri doğru kapanıyor mu?
+        -->
+        <!-- <module name="JavadocStyle"/> -->
+
+        <!--
+          JavadocParagraph
+          ─────────────────
+          Javadoc içindeki paragrafları kontrol eder.
+          İlk paragraftan önce <p> etiketi olmamalı, sonrakilerden önce olmalı.
+        -->
+        <!-- <module name="JavadocParagraph"/> -->
+
+        <!--
+          AtclauseOrder
+          ─────────────
+          Javadoc block tag'lerinin belirli bir sırada olmasını zorunlu kılar.
+          @param → @return → @throws → @deprecated sırası.
+          tagOrder: özel sıra tanımlanabilir.
+        -->
+        <!-- <module name="AtclauseOrder">
+            <property name="tagOrder" value="@param, @return, @throws, @deprecated"/>
+        </module> -->
+
+        <!--
+          NonEmptyAtclauseDescription
+          ────────────────────────────
+          Javadoc block tag'lerinin açıklamasız boş olmamasını zorunlu kılar.
+          YANLIŞ: @param name  (açıklama yok)
+          DOĞRU: @param name Kullanıcının adı
+        -->
+        <!-- <module name="NonEmptyAtclauseDescription"/> -->
+
+        <!--
+          JavadocBlockTagLocation
+          ────────────────────────
+          Javadoc block tag'lerinin her zaman satır başında olmasını kontrol eder.
+          Çok satırlı bir açıklamanın ortasına gömülü @param hata verir.
+        -->
+        <!-- <module name="JavadocBlockTagLocation"/> -->
+
+        <!--
+          JavadocContentLocation
+          ───────────────────────
+          Javadoc içeriğinin nerede başladığını kontrol eder.
+          option: first_line (/** ile aynı satır) veya second_line (alt satır).
+        -->
+        <!-- <module name="JavadocContentLocation"/> -->
+
+        <!--
+          JavadocLeadingAsteriskAlign
+          ────────────────────────────
+          Javadoc satırlarındaki yıldız karakterlerinin hizalamasını kontrol eder.
+        -->
+        <!-- <module name="JavadocLeadingAsteriskAlign"/> -->
+
+        <!--
+          JavadocMissingLeadingAsterisk
+          ──────────────────────────────
+          Her Javadoc satırında yıldız (*) işareti olup olmadığını kontrol eder.
+        -->
+        <!-- <module name="JavadocMissingLeadingAsterisk"/> -->
+
+        <!--
+          JavadocMissingWhitespaceAfterAsterisk
+          ──────────────────────────────────────
+          Javadoc'ta yıldızdan sonra en az bir boşluk olmasını zorunlu kılar.
+          YANLIŞ: *text  //  DOĞRU: * text
+        -->
+        <!-- <module name="JavadocMissingWhitespaceAfterAsterisk"/> -->
+
+        <!--
+          JavadocTagContinuationIndentation
+          ──────────────────────────────────
+          Javadoc block tag devam satırlarının girintisini kontrol eder.
+          offset: kaç boşluk girintili olmalı? (varsayılan: 4)
+        -->
+        <!-- <module name="JavadocTagContinuationIndentation"/> -->
+
+        <!--
+          SummaryJavadoc
+          ───────────────
+          Javadoc özet cümlesinin önerilen ifadeler içermediğini kontrol eder.
+          forbiddenSummaryFragments: yasak ifadeler (örn. "This method").
+          period: özet nokta ile bitmeli mi?
+        -->
+        <!-- <module name="SummaryJavadoc">
+            <property name="forbiddenSummaryFragments"
+                      value="^@return the *|^This method returns |^A [{]@code [a-zA-Z0-9]+[}]( is a )"/>
+        </module> -->
+
+        <!--
+          SingleLineJavadoc
+          ──────────────────
+          Block tag içermeyen Javadoc'un tek satırda yazılabilmesini kontrol eder.
+          /** Kısa açıklama. */ → tek satır kullanılabilir, çok satır hata.
+        -->
+        <!-- <module name="SingleLineJavadoc"/> -->
+
+        <!--
+          RequireEmptyLineBeforeBlockTagGroup
+          ──────────────────────────────────────
+          Javadoc block tag grubundan önce boş satır olmasını zorunlu kılar.
+        -->
+        <!-- <module name="RequireEmptyLineBeforeBlockTagGroup"/> -->
+
+        <!--
+          InvalidJavadocPosition
+          ───────────────────────
+          Javadoc yorumlarının yanlış yerde olup olmadığını kontrol eder.
+          Yerel değişken üzerindeki Javadoc, metod tanımından sonraki Javadoc vb.
+        -->
+        <!-- <module name="InvalidJavadocPosition"/> -->
+
+        <!--
+          MissingDeprecated
+          ──────────────────
+          @Deprecated anotasyonu varsa @deprecated Javadoc tag de olmalı, tam tersi de.
+          İkisi birlikte bulunmalı.
+        -->
+        <!-- <module name="MissingDeprecated"/> -->
+
+        <!--
+          MissingOverride
+          ────────────────
+          Javadoc'ta @inheritDoc varsa metodun @Override anotasyonuna da sahip
+          olması gerektiğini kontrol eder.
+        -->
+        <!-- <module name="MissingOverride"/> -->
+
+        <!--
+          WriteTag
+          ─────────
+          Tanımlanmış Javadoc tag'lerinin belirli bir formatta mevcut olmasını zorunlu kılar.
+          Örn: Her public class'ta @author tag'i zorunlu.
+          tag: zorunlu tag adı  tagFormat: tag değerinin regex formatı
+        -->
+        <!-- <module name="WriteTag">
+            <property name="tag" value="@author"/>
+            <property name="tagFormat" value="\S"/>
+        </module> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             5. SIZE (Boyut) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          MethodLength
+          ─────────────
+          Metod ve constructor'ların maksimum satır sayısını kontrol eder.
+          max: maksimum satır sayısı (varsayılan: 150)
+          countEmpty: boş satırlar ve yorum satırları sayılsın mı?
+        -->
+        <module name="MethodLength">
+            <property name="max" value="50"/>
+        </module>
+
+        <!--
+          ParameterNumber
+          ────────────────
+          Bir metod veya constructor'ın alabileceği maksimum parametre sayısı.
+          max: maksimum parametre sayısı (varsayılan: 7)
+          YANLIŞ: void create(a, b, c, d, e, f, g, h)   // 8 parametre
+        -->
+        <module name="ParameterNumber">
+            <property name="max" value="5"/>
+        </module>
+
+        <!--
+          AnonInnerLength
+          ────────────────
+          Anonim iç sınıfların maksimum satır sayısını kontrol eder.
+          max: maksimum satır sayısı (varsayılan: 20)
+          Uzun anonim sınıf → named inner class veya lambda kullan.
+        -->
+        <!-- <module name="AnonInnerLength">
+            <property name="max" value="20"/>
+        </module> -->
+
+        <!--
+          LambdaBodyLength
+          ─────────────────
+          Lambda ifadesi gövdesinin maksimum satır sayısını kontrol eder.
+          max: maksimum satır sayısı (varsayılan: 10)
+          Uzun lambda → named metoda çıkar.
+        -->
+        <!-- <module name="LambdaBodyLength">
+            <property name="max" value="10"/>
+        </module> -->
+
+        <!--
+          MethodCount
+          ────────────
+          Bir sınıftaki metod sayısını kontrol eder (erişim modiflerine göre ayrı ayrı).
+          maxTotal: toplam metod sayısı limiti
+          maxPublic/maxProtected/maxPackage/maxPrivate: erişim bazlı limitler
+        -->
+        <!-- <module name="MethodCount">
+            <property name="maxTotal" value="30"/>
+        </module> -->
+
+        <!--
+          CyclomaticComplexity
+          ─────────────────────
+          McCabe Cyclomatic Complexity (CC) değerini kontrol eder.
+          if/else/for/while/catch/switch her biri +1 karmaşıklık ekler.
+          max: maksimum CC değeri (varsayılan: 10)
+          Yüksek CC → zor test, zor bakım, bug riski.
+        -->
+        <!-- <module name="CyclomaticComplexity">
+            <property name="max" value="10"/>
+        </module> -->
+
+        <!--
+          NPathComplexity
+          ────────────────
+          NPATH karmaşıklık değerini kontrol eder.
+          Metottaki olası yürütme yollarının sayısını hesaplar.
+          max: maksimum NPATH değeri (varsayılan: 200)
+          CyclomaticComplexity'den daha katı bir ölçüm.
+        -->
+        <!-- <module name="NPathComplexity">
+            <property name="max" value="200"/>
+        </module> -->
+
+        <!--
+          JavaNCSS
+          ─────────
+          Non Commenting Source Statements (NCSS) sayısını kontrol eder.
+          Yorumlar ve boş satırlar hariç gerçek kod satırlarını sayar.
+          methodMaximum: metod başına maksimum NCSS
+          classMaximum: sınıf başına maksimum NCSS
+        -->
+        <!-- <module name="JavaNCSS">
+            <property name="methodMaximum" value="45"/>
+        </module> -->
+
+        <!--
+          ExecutableStatementCount
+          ─────────────────────────
+          Çalıştırılabilir statement sayısını kontrol eder.
+          max: maksimum statement sayısı (varsayılan: 30)
+        -->
+        <!-- <module name="ExecutableStatementCount">
+            <property name="max" value="30"/>
+        </module> -->
+
+        <!--
+          OuterTypeNumber
+          ────────────────
+          Bir dosyadaki top-level tür sayısını kontrol eder.
+          max: maksimum top-level tür sayısı (varsayılan: 1)
+          OneTopLevelClass'ın daha parametrik versiyonu.
+        -->
+        <!-- <module name="OuterTypeNumber">
+            <property name="max" value="1"/>
+        </module> -->
+
+        <!--
+          RecordComponentNumber
+          ──────────────────────
+          Record tanımındaki bileşen sayısını kontrol eder (Java 16+).
+          max: maksimum bileşen sayısı (varsayılan: 8)
+        -->
+        <!-- <module name="RecordComponentNumber">
+            <property name="max" value="8"/>
+        </module> -->
+
+        <!--
+          ReturnCount
+          ────────────
+          Bir metodun içindeki return statement sayısını sınırlar.
+          max: maksimum return sayısı (varsayılan: 2)
+          Çok fazla return → metod karmaşıklığının işareti.
+        -->
+        <!-- <module name="ReturnCount">
+            <property name="max" value="3"/>
+        </module> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             6. WHITESPACE (Boşluk) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          WhitespaceAround
+          ─────────────────
+          Token'lar etrafında boşluk olmasını zorunlu kılar.
+          +, -, =, ==, {, }, &&, || ve diğer operatörler.
+          YANLIŞ: x=1;  if(a==b){  //  DOĞRU: x = 1;  if (a == b) {
+        -->
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+        </module>
+
+        <!--
+          GenericWhitespace
+          ──────────────────
+          Generic token'larındaki (<, >) boşluk kurallarını kontrol eder.
+          YANLIŞ: List <String>  //  DOĞRU: List<String>
+        -->
+        <module name="GenericWhitespace"/>
+
+        <!--
+          WhitespaceAfter
+          ────────────────
+          Belirli token'lardan sonra boşluk olmasını zorunlu kılar.
+          Varsayılan: COMMA, SEMI, TYPECAST
+          YANLIŞ: int x,y;  //  DOĞRU: int x, y;
+        -->
+        <!-- <module name="WhitespaceAfter"/> -->
+
+        <!--
+          NoWhitespaceBefore
+          ───────────────────
+          Belirli token'lardan önce boşluk olmamasını zorunlu kılar.
+          Varsayılan: SEMI, POST_INC, POST_DEC
+          YANLIŞ: x++ ;  //  DOĞRU: x++;
+        -->
+        <!-- <module name="NoWhitespaceBefore"/> -->
+
+        <!--
+          NoWhitespaceAfter
+          ──────────────────
+          Belirli token'lardan sonra boşluk olmamasını zorunlu kılar.
+          Varsayılan: BNOT, DEC, DOT, INC, LNOT, UNARY_MINUS, UNARY_PLUS
+          YANLIŞ: ++ x;  //  DOĞRU: ++x;
+        -->
+        <!-- <module name="NoWhitespaceAfter"/> -->
+
+        <!--
+          NoWhitespaceBeforeCaseDefaultColon
+          ────────────────────────────────────
+          switch bloğundaki case/default etiketlerinden önce gelen
+          boşlukları kontrol eder.
+          YANLIŞ: case 1 :  //  DOĞRU: case 1:
+        -->
+        <!-- <module name="NoWhitespaceBeforeCaseDefaultColon"/> -->
+
+        <!--
+          MethodParamPad
+          ───────────────
+          Metod veya constructor adı ile parantez arasında boşluk kuralı.
+          option: nospace (boşluk olmamalı) veya space (boşluk olmalı)
+          YANLIŞ: void foo ()  //  DOĞRU: void foo()
+        -->
+        <!-- <module name="MethodParamPad"/> -->
+
+        <!--
+          ParenPad
+          ─────────
+          Parantez içi boşluk kuralı.
+          option: nospace (parantez içinde boşluk olmamalı) veya space
+          YANLIŞ: if ( x )  //  DOĞRU: if (x)
+        -->
+        <!-- <module name="ParenPad"/> -->
+
+        <!--
+          TypecastParenPad
+          ─────────────────
+          Typecast parantezi içi boşluk kuralı.
+          option: nospace veya space
+          YANLIŞ: (String ) obj  //  DOĞRU: (String) obj
+        -->
+        <!-- <module name="TypecastParenPad"/> -->
+
+        <!--
+          EmptyLineSeparator
+          ───────────────────
+          Belirli yapılar arasında boş satır olmasını zorunlu kılar.
+          tokens: hangi türler arasında boş satır?
+          allowNoEmptyLineBetweenFields: field'lar arası boş satır isteğe bağlı
+        -->
+        <!-- <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+        </module> -->
+
+        <!--
+          EmptyForInitializerPad
+          ───────────────────────
+          Boş for döngüsü başlatıcısının boşluk kuralı.
+          for ( ; i < n; ) → boşluk var mı?
+          option: nospace veya space
+        -->
+        <!-- <module name="EmptyForInitializerPad"/> -->
+
+        <!--
+          EmptyForIteratorPad
+          ────────────────────
+          Boş for döngüsü iterator'ının boşluk kuralı.
+          for (int i = 0; i < n; ) → iterator boş, boşluk var mı?
+          option: nospace veya space
+        -->
+        <!-- <module name="EmptyForIteratorPad"/> -->
+
+        <!--
+          OperatorWrap
+          ─────────────
+          Çok satırlı ifadelerde operatörün nerede bulunması gerektiğini kontrol eder.
+          option: nl (yeni satırda) veya eol (satır sonunda)
+          YANLIŞ: x = a
+                    + b;    // operatör yeni satırda (nl modu)
+          DOĞRU: x = a +
+                      b;    // operatör satır sonunda (eol modu)
+        -->
+        <!-- <module name="OperatorWrap"/> -->
+
+        <!--
+          SeparatorWrap
+          ─────────────
+          Ayırıcı token'ların (. , vb.) çok satırlı ifadelerde nerede olacağını kontrol eder.
+          option: nl veya eol
+          Method chain: obj\n.method() veya obj.\nmethod()
+        -->
+        <!-- <module name="SeparatorWrap">
+            <property name="option" value="nl"/>
+            <property name="tokens" value="DOT"/>
+        </module> -->
+
+        <!--
+          SingleSpaceSeparator
+          ─────────────────────
+          Code token'ları arasında birden fazla boşluk olmamasını zorunlu kılar.
+          YANLIŞ: int  x  =  1;  //  DOĞRU: int x = 1;
+        -->
+        <!-- <module name="SingleSpaceSeparator"/> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             7. BLOCK CHECKS (Blok) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          NeedBraces
+          ───────────
+          if/else/for/while/do bloklarının her zaman süslü parantez içermesini zorunlu kılar.
+          allowSingleLineStatement: tek satırlık bloklar için muafiyet
+          YANLIŞ: if (x) return;  //  DOĞRU: if (x) { return; }
+        -->
+        <module name="NeedBraces"/>
+
+        <!--
+          LeftCurly
+          ──────────
+          Sol süslü parantezin ({ ) yerleşimini kontrol eder.
+          option: eol (satır sonu — K&R stili) veya nl (yeni satır — Allman stili)
+          DOĞRU (eol/K&R): if (x) {  //  YANLIŞ: if (x)\n{
+        -->
+        <module name="LeftCurly"/>
+
+        <!--
+          RightCurly
+          ───────────
+          Sağ süslü parantezin (}) yerleşimini kontrol eder.
+          option: same (else/catch/finally ile aynı satırda) veya alone veya alone_or_singleline
+          DOĞRU (same): } else {  } catch (Exception e) {
+        -->
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+        </module>
+
+        <!--
+          EmptyBlock
+          ───────────
+          Boş blokları kontrol eder.
+          option: text (en az yorum olmalı), stmt (en az bir statement), empty (boş olamaz)
+          YANLIŞ: catch (Exception e) {}
+          DOĞRU: catch (Exception e) { // intentionally empty }
+        -->
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+
+        <!--
+          EmptyCatchBlock
+          ─────────────────
+          EmptyBlock'un catch bloğuna özel, daha esnek versiyonu.
+          commentFormat: izin verilen yorum formatı (varsayılan: ^$)
+          exceptionVariableName: catch parametresi bu ise boş bloğa izin ver.
+        -->
+        <!-- <module name="EmptyCatchBlock">
+            <property name="commentFormat" value="This is expected"/>
+            <property name="exceptionVariableName" value="expected"/>
+        </module> -->
+
+        <!--
+          AvoidNestedBlocks
+          ──────────────────
+          Kod blokları içindeki gereksiz iç içe blokları tespit eder.
+          YANLIŞ: { { int x = 1; } }  (çift blok gereksiz)
+          allowInSwitchCase: switch-case içinde serbest blok izni
+        -->
+        <!-- <module name="AvoidNestedBlocks"/> -->
+
+        <!--
+          EmptyStatement
+          ───────────────
+          Bağımsız noktalı virgül (;) karakterleri tespit eder.
+          YANLIŞ: if (x);  //  (boş statement — büyük olasılıkla bug)
+        -->
+        <!-- <module name="EmptyStatement"/> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             8. CODING (Kodlama Kalitesi) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          OneStatementPerLine
+          ────────────────────
+          Her satırda yalnızca bir statement olmasını zorunlu kılar.
+          YANLIŞ: int x = 1; int y = 2;
+        -->
+        <module name="OneStatementPerLine"/>
+
+        <!--
+          EqualsHashCode
+          ───────────────
+          equals() override edilmişse hashCode() da edilmeli, tam tersi de.
+          HashMap/HashSet'in doğru çalışması için her ikisi birlikte olmalı.
+        -->
+        <module name="EqualsHashCode"/>
+
+        <!--
+          StringLiteralEquality
+          ──────────────────────
+          String karşılaştırmada == ve != kullanımını kontrol eder.
+          YANLIŞ: if (str == "hello")  //  DOĞRU: if (str.equals("hello"))
+        -->
+        <module name="StringLiteralEquality"/>
+
+        <!--
+          MissingSwitchDefault
+          ──────────────────────
+          switch ifadesinde default dalı olup olmadığını kontrol eder.
+          YANLIŞ: switch (x) { case 1: ... }   (default yok)
+        -->
+        <module name="MissingSwitchDefault"/>
+
+        <!--
+          FallThrough
+          ────────────
+          switch-case bloğunda break/return/throw olmadan bir case'den
+          diğerine düşmeyi (fall-through) kontrol eder.
+          reliefPattern: kasıtlı fall-through için yorum deseni
+          YANLIŞ: case 1: doA(); case 2: doB();  (break yok!)
+        -->
+        <module name="FallThrough"/>
+
+        <!--
+          MagicNumber
+          ────────────
+          Sabit tanımlanmamış sayısal değerleri tespit eder.
+          ignoreNumbers: izin verilen sayılar (varsayılan: -1, 0, 1, 2)
+          ignoreAnnotation: annotation içindeki sayılar muaf mı?
+          YANLIŞ: if (retries > 42)  //  DOĞRU: if (retries > MAX_RETRIES)
+        -->
+        <module name="MagicNumber">
+            <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+            <property name="ignoreAnnotation" value="true"/>
+        </module>
+
+        <!--
+          MultipleVariableDeclarations
+          ──────────────────────────────
+          Aynı satır veya statement'ta birden fazla değişken tanımlanmasını engeller.
+          YANLIŞ: int a, b, c;
+          DOĞRU: int a; int b; int c;  (veya ayrı satırlarda)
+        -->
+        <!-- <module name="MultipleVariableDeclarations"/> -->
+
+        <!--
+          InnerAssignment
+          ────────────────
+          Alt ifadeler içindeki atama işlemlerini tespit eder.
+          YANLIŞ: String s = Integer.toString(i = 2);
+          (i'ye atama başka bir ifadenin içinde)
+        -->
+        <!-- <module name="InnerAssignment"/> -->
+
+        <!--
+          EqualsAvoidNull
+          ────────────────
+          String.equals() çağrısında null kontrolü için literal'ın solda olmasını zorunlu kılar.
+          YANLIŞ: userInput.equals("admin")  (null ise NullPointerException!)
+          DOĞRU: "admin".equals(userInput)   (null-safe)
+        -->
+        <!-- <module name="EqualsAvoidNull"/> -->
+
+        <!--
+          CovariantEquals
+          ────────────────
+          Bir sınıf covariant (kendi tipiyle overload edilmiş) equals() tanımlıyorsa
+          Object.equals(Object)'i de override etmesi gerektiğini kontrol eder.
+        -->
+        <!-- <module name="CovariantEquals"/> -->
+
+        <!--
+          HiddenField
+          ────────────
+          Yerel değişken veya parametrenin, üst kapsamdaki bir alanı gizleyip
+          gizlemediğini kontrol eder.
+          YANLIŞ: constructor parametresi ile field aynı isimde (this. gerekmese de)
+          ignoreSetter/ignoreConstructorParameter: setter ve constructor muaf
+        -->
+        <!-- <module name="HiddenField">
+            <property name="ignoreSetter" value="true"/>
+            <property name="ignoreConstructorParameter" value="true"/>
+        </module> -->
+
+        <!--
+          FinalLocalVariable
+          ───────────────────
+          Değiştirilmeyen yerel değişkenlerin final olarak işaretlenmesi gerektiğini kontrol eder.
+          Etkisiz atama ve yanlışlıkla yeniden atama hatalarını önler.
+        -->
+        <!-- <module name="FinalLocalVariable"/> -->
+
+        <!--
+          FinalParameters
+          ────────────────
+          Metod, constructor, catch ve for-each blok parametrelerinin final olmasını
+          zorunlu kılar.
+          void process(final String name) → zorunlu
+        -->
+        <!-- <module name="FinalParameters"/> -->
+
+        <!--
+          ParameterAssignment
+          ────────────────────
+          Metod parametrelerine yeniden değer atanmasını engeller.
+          YANLIŞ: void process(String name) { name = name.trim(); }
+          DOĞRU: String trimmed = name.trim();
+        -->
+        <!-- <module name="ParameterAssignment"/> -->
+
+        <!--
+          IllegalCatch
+          ─────────────
+          Belirtilen exception tiplerini yakalamayı yasaklar.
+          illegalClassNames: yasaklanan tipler (varsayılan: Exception, Throwable, RuntimeException)
+          YANLIŞ: catch (Exception e) → çok genel
+        -->
+        <!-- <module name="IllegalCatch">
+            <property name="illegalClassNames" value="Exception, Throwable, RuntimeException"/>
+        </module> -->
+
+        <!--
+          IllegalThrows
+          ─────────────
+          Belirtilen exception tiplerini throws ile bildirmeyi yasaklar.
+          illegalClassNames: yasaklanan tipler (varsayılan: Exception, Throwable, RuntimeException)
+        -->
+        <!-- <module name="IllegalThrows">
+            <property name="illegalClassNames" value="Exception, Throwable, RuntimeException"/>
+        </module> -->
+
+        <!--
+          IllegalType
+          ────────────
+          Belirtilen sınıf veya interface tiplerinin kullanılmasını yasaklar.
+          Somut tip yerine interface kullanımını zorlar.
+          YANLIŞ: ArrayList<String> list = new ArrayList<>();
+          DOĞRU: List<String> list = new ArrayList<>();
+        -->
+        <!-- <module name="IllegalType">
+            <property name="illegalClassNames" value="java.util.HashSet, java.util.HashMap"/>
+        </module> -->
+
+        <!--
+          IllegalInstantiation
+          ──────────────────────
+          Doğrudan new ile oluşturulmaması gereken sınıfları kontrol eder.
+          Factory method pattern zorunluluğunu uygular.
+          YANLIŞ: new Boolean(true);  //  DOĞRU: Boolean.valueOf(true);
+        -->
+        <!-- <module name="IllegalInstantiation">
+            <property name="classes" value="java.lang.Boolean"/>
+        </module> -->
+
+        <!--
+          IllegalToken
+          ─────────────
+          Belirtilen token tiplerinin kullanılmasını yasaklar.
+          POST_INC (x++), LABELED_STAT, LITERAL_GOTO vb.
+        -->
+        <!-- <module name="IllegalToken"/> -->
+
+        <!--
+          IllegalTokenText
+          ──────────────────
+          Belirtilen token değerlerinin (metin içeriğinin) kullanılmasını yasaklar.
+          Regex deseniyle eşleşen token metinleri yasaklanır.
+        -->
+        <!-- <module name="IllegalTokenText"/> -->
+
+        <!--
+          NoClone
+          ────────
+          Object.clone() metodunun override edilmesini yasaklar.
+          clone() yerine copy constructor veya factory method önerilir.
+        -->
+        <!-- <module name="NoClone"/> -->
+
+        <!--
+          NoFinalizer
+          ────────────
+          finalize() metodunun override edilmesini yasaklar.
+          Java 9+'da deprecated; garbage collector garantileri yok.
+        -->
+        <!-- <module name="NoFinalizer"/> -->
+
+        <!--
+          DefaultComesLast
+          ─────────────────
+          switch bloğunda default dalının en sonda bulunmasını zorunlu kılar.
+          YANLIŞ: default: ...; case 1: ...;
+        -->
+        <!-- <module name="DefaultComesLast"/> -->
+
+        <!--
+          MissingNullCaseInSwitch
+          ────────────────────────
+          Referans tipini selector olarak kullanan switch ifadesinde
+          null case'in eksik olup olmadığını kontrol eder (Java 21+).
+        -->
+        <!-- <module name="MissingNullCaseInSwitch"/> -->
+
+        <!--
+          ModifiedControlVariable
+          ─────────────────────────
+          for döngüsü kontrol değişkeninin döngü gövdesi içinde değiştirilip
+          değiştirilmediğini kontrol eder.
+          YANLIŞ: for (int i=0; i<n; i++) { i++; }
+        -->
+        <!-- <module name="ModifiedControlVariable"/> -->
+
+        <!--
+          MultipleStringLiterals
+          ───────────────────────
+          Aynı string literal'ın bir dosyada birden fazla kez kullanılmasını tespit eder.
+          allowedDuplicates: kaç tekrar izin veriliyor? (varsayılan: 1)
+        -->
+        <!-- <module name="MultipleStringLiterals">
+            <property name="allowedDuplicates" value="2"/>
+        </module> -->
+
+        <!--
+          NestedForDepth
+          ───────────────
+          İç içe for döngülerinin maksimum derinliğini kontrol eder.
+          max: maksimum iç içe seviye (varsayılan: 1)
+        -->
+        <!-- <module name="NestedForDepth">
+            <property name="max" value="2"/>
+        </module> -->
+
+        <!--
+          NestedIfDepth
+          ──────────────
+          İç içe if-else bloklarının maksimum derinliğini kontrol eder.
+          max: maksimum iç içe seviye (varsayılan: 1)
+        -->
+        <!-- <module name="NestedIfDepth">
+            <property name="max" value="3"/>
+        </module> -->
+
+        <!--
+          NestedTryDepth
+          ───────────────
+          İç içe try-catch bloklarının maksimum derinliğini kontrol eder.
+          max: maksimum iç içe seviye (varsayılan: 1)
+        -->
+        <!-- <module name="NestedTryDepth">
+            <property name="max" value="2"/>
+        </module> -->
+
+        <!--
+          PackageDeclaration
+          ───────────────────
+          Sınıfların bir package bildirimine sahip olmasını zorunlu kılar.
+          matchDirectoryStructure: paket adı dizin yapısıyla eşleşmeli mi?
+        -->
+        <!-- <module name="PackageDeclaration"/> -->
+
+        <!--
+          RequireThis
+          ────────────
+          instance değişkeni ve metod referanslarının this. ile belirtilmesini
+          zorunlu kılar.
+          checkFields: field erişimi için this. zorunlu mu?
+          checkMethods: metod çağrısı için this. zorunlu mu?
+        -->
+        <!-- <module name="RequireThis">
+            <property name="checkFields" value="true"/>
+        </module> -->
+
+        <!--
+          SimplifyBooleanExpression
+          ──────────────────────────
+          Gereksiz karmaşık boolean ifadeleri tespit eder.
+          YANLIŞ: if (b == true)  //  DOĞRU: if (b)
+          YANLIŞ: if (b == false) //  DOĞRU: if (!b)
+        -->
+        <!-- <module name="SimplifyBooleanExpression"/> -->
+
+        <!--
+          SimplifyBooleanReturn
+          ──────────────────────
+          Gereksiz karmaşık boolean return/yield statement'larını tespit eder.
+          YANLIŞ: if (x) { return true; } else { return false; }
+          DOĞRU: return x;
+        -->
+        <!-- <module name="SimplifyBooleanReturn"/> -->
+
+        <!--
+          ExplicitInitialization
+          ───────────────────────
+          Varsayılan değerlere açık atama yapılmasını engeller.
+          YANLIŞ: int x = 0; Object o = null;  (Java zaten bu değerleri atar)
+        -->
+        <!-- <module name="ExplicitInitialization"/> -->
+
+        <!--
+          VariableDeclarationUsageDistance
+          ──────────────────────────────────
+          Değişken tanımı ile ilk kullanımı arasındaki satır mesafesini kontrol eder.
+          dist: maksimum izin verilen satır mesafesi (varsayılan: 3)
+          Değişkeni kullanım yerine yakın tanımlamak okunabilirliği artırır.
+        -->
+        <!-- <module name="VariableDeclarationUsageDistance">
+            <property name="dist" value="3"/>
+        </module> -->
+
+        <!--
+          DeclarationOrder
+          ─────────────────
+          Sınıf üyelerinin Java Code Conventions'a göre sıralanmasını kontrol eder.
+          Sıra: static fields → instance fields → constructors → methods
+        -->
+        <!-- <module name="DeclarationOrder"/> -->
+
+        <!--
+          OverloadMethodsDeclarationOrder
+          ────────────────────────────────
+          Overloaded (aşırı yüklenmiş) metodların gruplanmış olmasını kontrol eder.
+          Aynı ada sahip metodlar arka arkaya gelmelidir.
+        -->
+        <!-- <module name="OverloadMethodsDeclarationOrder"/> -->
+
+        <!--
+          ConstructorsDeclarationGrouping
+          ────────────────────────────────
+          Tüm constructor'ların gruplanmış (ardarda) olmasını kontrol eder.
+        -->
+        <!-- <module name="ConstructorsDeclarationGrouping"/> -->
+
+        <!--
+          AvoidDoubleBraceInitialization
+          ───────────────────────────────
+          Double brace initialization (DBI) kullanımını tespit eder.
+          YANLIŞ: new ArrayList<>() {{ add("x"); }}
+          DBI anonim iç sınıf oluşturur → bellek sızıntısı riski.
+        -->
+        <!-- <module name="AvoidDoubleBraceInitialization"/> -->
+
+        <!--
+          AvoidInlineConditionals
+          ──────────────────────────
+          Ternary operator (inline conditional) kullanımını yasaklar.
+          YANLIŞ: String s = x > 0 ? "pos" : "neg";
+        -->
+        <!-- <module name="AvoidInlineConditionals"/> -->
+
+        <!--
+          AvoidNoArgumentSuperConstructorCall
+          ────────────────────────────────────
+          super() çağrısının args olmadan yapılmasını engeller.
+          Gereksiz super() çağrısı zaten varsayılan davranıştır.
+        -->
+        <!-- <module name="AvoidNoArgumentSuperConstructorCall"/> -->
+
+        <!--
+          BooleanExpressionComplexity
+          ────────────────────────────
+          Bir boolean ifadesindeki &&, ||, &, |, ^ operatörlerinin sayısını sınırlar.
+          max: maksimum operatör sayısı (varsayılan: 3)
+        -->
+        <!-- <module name="BooleanExpressionComplexity">
+            <property name="max" value="3"/>
+        </module> -->
+
+        <!--
+          ArrayTrailingComma
+          ───────────────────
+          Dizi başlatmalarında (array initializers) sondaki virgülü zorunlu kılar.
+          DOĞRU: {"a", "b", "c",}  (sondaki virgül var)
+          Git diff'leri daha temiz tutar.
+        -->
+        <!-- <module name="ArrayTrailingComma"/> -->
+
+        <!--
+          NoArrayTrailingComma
+          ──────────────────────
+          ArrayTrailingComma'nın tam tersi: sondaki virgülü yasaklar.
+          YANLIŞ: {"a", "b", "c",}
+        -->
+        <!-- <module name="NoArrayTrailingComma"/> -->
+
+        <!--
+          NoEnumTrailingComma
+          ────────────────────
+          Enum tanımlarında sondaki virgülü yasaklar.
+          YANLIŞ: enum Color { RED, GREEN, BLUE, }
+        -->
+        <!-- <module name="NoEnumTrailingComma"/> -->
+
+        <!--
+          SuperClone
+          ───────────
+          clone() override edilmişse super.clone() çağrısı yapılmasını zorunlu kılar.
+        -->
+        <!-- <module name="SuperClone"/> -->
+
+        <!--
+          SuperFinalize
+          ─────────────
+          finalize() override edilmişse super.finalize() çağrısı yapılmasını zorunlu kılar.
+        -->
+        <!-- <module name="SuperFinalize"/> -->
+
+        <!--
+          MissingCtor
+          ────────────
+          Soyut olmayan sınıfların açıkça bir constructor tanımlamasını zorunlu kılar.
+          Default constructor'a güvenmeyi engeller.
+        -->
+        <!-- <module name="MissingCtor"/> -->
+
+        <!--
+          UnnecessaryParentheses
+          ───────────────────────
+          Gereksiz parantez kullanımını tespit eder.
+          YANLIŞ: int x = (a + b);  //  DOĞRU: int x = a + b;
+        -->
+        <!-- <module name="UnnecessaryParentheses"/> -->
+
+        <!--
+          UnnecessarySemicolonAfterOuterTypeDeclaration
+          ──────────────────────────────────────────────
+          Sınıf/interface/enum tanımından sonra gereksiz noktalı virgülü tespit eder.
+          YANLIŞ: class MyClass {};
+        -->
+        <!-- <module name="UnnecessarySemicolonAfterOuterTypeDeclaration"/> -->
+
+        <!--
+          UnnecessarySemicolonAfterTypeMemberDeclaration
+          ─────────────────────────────────────────────────
+          Tür üyesi tanımından sonra gereksiz noktalı virgülü tespit eder.
+        -->
+        <!-- <module name="UnnecessarySemicolonAfterTypeMemberDeclaration"/> -->
+
+        <!--
+          UnnecessarySemicolonInEnumeration
+          ───────────────────────────────────
+          Enum içinde gereksiz noktalı virgülü tespit eder.
+          YANLIŞ: enum E { A, B, C; }  (üye yoksa ; gereksiz)
+        -->
+        <!-- <module name="UnnecessarySemicolonInEnumeration"/> -->
+
+        <!--
+          UnnecessarySemicolonInTryWithResources
+          ─────────────────────────────────────────
+          try-with-resources bloğunda son kaynaktan sonra gereksiz ; tespit eder.
+          YANLIŞ: try (R r = new R();) { }  (son kaynaktan sonra ; gereksiz)
+        -->
+        <!-- <module name="UnnecessarySemicolonInTryWithResources"/> -->
+
+        <!--
+          UnnecessaryNullCheckWithInstanceOf
+          ────────────────────────────────────
+          instanceof ile birlikte gereksiz null kontrolünü tespit eder.
+          YANLIŞ: if (obj != null && obj instanceof String)
+          DOĞRU: if (obj instanceof String)   (instanceof zaten null-safe)
+        -->
+        <!-- <module name="UnnecessaryNullCheckWithInstanceOf"/> -->
+
+        <!--
+          UnusedLocalVariable
+          ────────────────────
+          Tanımlanan ama hiç kullanılmayan yerel değişkenleri tespit eder.
+        -->
+        <!-- <module name="UnusedLocalVariable"/> -->
+
+        <!--
+          UnusedCatchParameterShouldBeUnnamed
+          ──────────────────────────────────────
+          Kullanılmayan catch parametresinin unnamed değişken (_) olarak
+          tanımlanması gerektiğini kontrol eder (Java 21+).
+        -->
+        <!-- <module name="UnusedCatchParameterShouldBeUnnamed"/> -->
+
+        <!--
+          UnusedLambdaParameterShouldBeUnnamed
+          ───────────────────────────────────────
+          Kullanılmayan lambda parametresinin unnamed (_) olarak
+          tanımlanması gerektiğini kontrol eder (Java 21+).
+        -->
+        <!-- <module name="UnusedLambdaParameterShouldBeUnnamed"/> -->
+
+        <!--
+          PatternVariableAssignment
+          ──────────────────────────
+          Pattern değişkenlerine atama yapılmasını engeller (Java 16+).
+        -->
+        <!-- <module name="PatternVariableAssignment"/> -->
+
+        <!--
+          UseEnhancedSwitch
+          ──────────────────
+          Geleneksel switch yerine enhanced switch (arrow case) kullanımını zorunlu kılar.
+          YANLIŞ: switch (x) { case 1: break; }
+          DOĞRU: switch (x) { case 1 -> doSomething(); }
+        -->
+        <!-- <module name="UseEnhancedSwitch"/> -->
+
+        <!--
+          WhenShouldBeUsed
+          ─────────────────
+          case bloğu içinde tek bir if varsa when kullanılmasını zorunlu kılar (Java 21+).
+          case X -> { if (condition) {...} }  →  case X when condition -> {...}
+        -->
+        <!-- <module name="WhenShouldBeUsed"/> -->
+
+        <!--
+          DescendantToken
+          ────────────────
+          Belirtilen token'ın altındaki token ağacını inceler.
+          Esnek kural; özelleştirilmiş kontroller için düşük seviyeli API.
+          Örnek: switch içinde nested switch yasaklama.
+        -->
+        <!-- <module name="DescendantToken"/> -->
+
+        <!--
+          MatchXpath
+          ───────────
+          XPath sorgusuyla eşleşen AST node'ları üzerinde ihlal bildirir.
+          En esnek kural — herhangi bir AST patternını kontrol edebilir.
+          query: XPath 2.0 sorgusu
+        -->
+        <!-- <module name="MatchXpath">
+            <property name="query" value="//METHOD_DEF[.//LITERAL_WHILE]"/>
+        </module> -->
+
+        <!--
+          Regexp (TreeWalker içinde)
+          ──────────────────────────
+          Belirtilen regex deseninin dosyada istenilen sayıda bulunmasını kontrol eder.
+          format: regex  minimum/maximum: eşleşme sayısı aralığı
+        -->
+        <!-- <module name="Regexp">
+            <property name="format" value="@author"/>
+            <property name="minimum" value="1"/>
+        </module> -->
+
+        <!--
+          RegexpSinglelineJava
+          ──────────────────────
+          Java dosyalarına özgü tek satır regex kontrolü.
+          Yorum satırlarını ignoreComments ile muaf tutabilirsin.
+        -->
+        <!-- <module name="RegexpSinglelineJava">
+            <property name="format" value="System\.out\.println"/>
+            <property name="ignoreComments" value="true"/>
+        </module> -->
+
+        <!--
+          IllegalSymbol
+          ─────────────
+          Belirtilen Unicode karakterlerinin kaynak kodda kullanılmasını yasaklar.
+          codePoints: yasaklanan Unicode kod noktaları
+        -->
+        <!-- <module name="IllegalSymbol"/> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             9. CLASS DESIGN (Tasarım) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          HideUtilityClassConstructor
+          ────────────────────────────
+          Yalnızca static metod/field içeren sınıfların public constructor'ına sahip
+          olmamasını zorunlu kılar.
+          YANLIŞ: class MathUtils { static int add(...) {} }  (new MathUtils() mümkün)
+          DOĞRU: class MathUtils { private MathUtils() {} static int add(...) {} }
+        -->
+        <module name="HideUtilityClassConstructor"/>
+
+        <!--
+          OneTopLevelClass
+          ─────────────────
+          Bir .java dosyasında yalnızca bir top-level sınıf/interface/enum olmasını zorunlu kılar.
+          Dosya adı ile sınıf adı eşleşmelidir.
+        -->
+        <module name="OneTopLevelClass"/>
+
+        <!--
+          VisibilityModifier
+          ───────────────────
+          Sınıf üyelerinin görünürlük (visibility) kurallarını kontrol eder.
+          Kural: instance değişkenler private olmalı, public final (immutable) muaf.
+          packageAllowed/protectedAllowed: package/protected erişim izni
+        -->
+        <!-- <module name="VisibilityModifier">
+            <property name="packageAllowed" value="false"/>
+            <property name="protectedAllowed" value="false"/>
+        </module> -->
+
+        <!--
+          DesignForExtension
+          ───────────────────
+          Override edilebilir metodların (non-private, non-static, non-final) ya tamamen
+          abstract ya da sadece super çağrısı içermesini zorunlu kılar.
+          Liskov Substitution Principle için katı bir kural.
+        -->
+        <!-- <module name="DesignForExtension"/> -->
+
+        <!--
+          FinalClass
+          ───────────
+          Etkin olarak final olan (tüm constructorları private) sınıfların
+          açıkça final olarak işaretlenmesini zorunlu kılar.
+        -->
+        <!-- <module name="FinalClass"/> -->
+
+        <!--
+          InterfaceIsType
+          ────────────────
+          Interface'lerin sadece tip tanımlamak için kullanılmasını zorunlu kılar.
+          Constant interface anti-pattern'ını yasaklar.
+          YANLIŞ: interface Constants { int MAX = 100; }  (sadece sabit, metod yok)
+        -->
+        <!-- <module name="InterfaceIsType"/> -->
+
+        <!--
+          InnerTypeLast
+          ─────────────
+          Nested iç sınıfların/interface'lerin sınıfın en altına konmasını zorunlu kılar.
+          Field, constructor ve metod tanımlarından sonra gelmelidir.
+        -->
+        <!-- <module name="InnerTypeLast"/> -->
+
+        <!--
+          ClassDataAbstractionCoupling
+          ──────────────────────────────
+          Bir sınıfın kaç farklı sınıfı instantiate ettiğini (new ile oluşturduğunu) ölçer.
+          max: maksimum bağlı sınıf sayısı (varsayılan: 7)
+          Yüksek değer → God Class veya zayıf sorumluluk ayrımı belirtisi.
+        -->
+        <!-- <module name="ClassDataAbstractionCoupling">
+            <property name="max" value="7"/>
+        </module> -->
+
+        <!--
+          ClassFanOutComplexity
+          ──────────────────────
+          Bir sınıfın bağlı olduğu (referans ettiği) farklı tür sayısını ölçer.
+          ClassDataAbstractionCoupling'den daha kapsamlı.
+          max: maksimum bağımlı tür sayısı (varsayılan: 20)
+        -->
+        <!-- <module name="ClassFanOutComplexity">
+            <property name="max" value="20"/>
+        </module> -->
+
+        <!--
+          MutableException
+          ─────────────────
+          Exception sınıflarının immutable (final fields) olmasını zorunlu kılar.
+          Exception nesneleri değişmez olmalı — thread safety ve güvenilirlik.
+        -->
+        <!-- <module name="MutableException"/> -->
+
+        <!--
+          ThrowsCount
+          ────────────
+          Bir metodun throws listesindeki exception sayısını sınırlar.
+          max: maksimum exception sayısı (varsayılan: 4)
+        -->
+        <!-- <module name="ThrowsCount">
+            <property name="max" value="4"/>
+        </module> -->
+
+        <!--
+          SealedShouldHavePermitsList
+          ────────────────────────────
+          sealed sınıf/interface'lerin açık bir permits listesi içermesini zorunlu kılar (Java 17+).
+          YANLIŞ: sealed class Shape {}   (permits eksik)
+          DOĞRU: sealed class Shape permits Circle, Rectangle {}
+        -->
+        <!-- <module name="SealedShouldHavePermitsList"/> -->
+
+        <!--
+          ClassMemberImpliedModifier
+          ───────────────────────────
+          İç sınıf üyelerinin örtük (implied) modifier'larını açıkça yazmayı zorunlu kılar.
+          Interface üyesi olan iç sınıf her zaman static'tir; açıkça yazılmalı.
+        -->
+        <!-- <module name="ClassMemberImpliedModifier"/> -->
+
+        <!--
+          InterfaceMemberImpliedModifier
+          ───────────────────────────────
+          Interface üyelerinin örtük modifier'larını açıkça yazmayı zorunlu kılar.
+          Interface metodları public abstract; sabitler public static final.
+        -->
+        <!-- <module name="InterfaceMemberImpliedModifier"/> -->
+
+
+        <!-- ──────────────────────────────────────────────────────────────────
+             10. MISCELLANEOUS (Çeşitli) MODÜLLER
+             ────────────────────────────────────────────────────────────────── -->
+
+        <!--
+          ModifierOrder
+          ─────────────
+          Modifier'ların Java Language Specification'daki sıraya uymasını kontrol eder.
+          Doğru sıra: public protected private abstract default static final
+                      transient volatile synchronized native strictfp
+          YANLIŞ: static public void foo()  //  DOĞRU: public static void foo()
+        -->
+        <!-- <module name="ModifierOrder"/> -->
+
+        <!--
+          RedundantModifier
+          ──────────────────
+          Gereksiz (öntanımlı olarak gelen) modifier'ları tespit eder.
+          Interface metodları zaten public abstract; final class metodları zaten final.
+          YANLIŞ: interface Foo { public abstract void bar(); }
+          DOĞRU: interface Foo { void bar(); }
+        -->
+        <!-- <module name="RedundantModifier"/> -->
+
+        <!--
+          ArrayTypeStyle
+          ───────────────
+          Dizi tipi tanımlamasının stilini kontrol eder.
+          javaStyle: String[] args (C tarzı: String args[])
+          YANLIŞ: String args[]  //  DOĞRU: String[] args
+        -->
+        <!-- <module name="ArrayTypeStyle"/> -->
+
+        <!--
+          UpperEll
+          ─────────
+          long sabitlerinin büyük harf L ile yazılmasını zorunlu kılar.
+          YANLIŞ: long x = 1l;   (küçük l — 1 ile karışabilir!)
+          DOĞRU: long x = 1L;
+        -->
+        <!-- <module name="UpperEll"/> -->
+
+        <!--
+          TodoComment
+          ────────────
+          TODO yorum etiketlerini tespit eder ve raporlar.
+          format: tespit edilecek yorum deseni (varsayılan: TODO:)
+          Code review veya issue tracking sistemine taşınması gereken TODO'ları bulur.
+        -->
+        <!-- <module name="TodoComment">
+            <property name="format" value="(TODO|FIXME|HACK|XXX):"/>
+        </module> -->
+
+        <!--
+          TrailingComment
+          ────────────────
+          Kod satırının sonundaki satır içi yorumları (inline comment) tespit eder.
+          YANLIŞ: int x = 1; // x'in değeri (satır sonu yorumu)
+        -->
+        <!-- <module name="TrailingComment"/> -->
+
+        <!--
+          UncommentedMain
+          ────────────────
+          Yorumlanmamış (aktif) main() metodlarını tespit eder.
+          Test/debug için bırakılan main metodlarını bulmak için kullanılır.
+          excludedClasses: muaf tutulacak sınıflar (uygulama entry point'i)
+        -->
+        <!-- <module name="UncommentedMain">
+            <property name="excludedClasses" value="\.Main$|\.App$|\.Application$"/>
+        </module> -->
+
+        <!--
+          Indentation
+          ────────────
+          Kod bloklarının doğru girintilendiğini kontrol eder.
+          basicOffset: temel girinti (varsayılan: 4 boşluk)
+          braceAdjustment: brace'lerin girinti ayarı
+          caseIndent: case etiketinin girinti sayısı
+          throwsIndent: throws ifadesinin girinti sayısı
+        -->
+        <!-- <module name="Indentation">
+            <property name="basicOffset" value="2"/>
+            <property name="caseIndent" value="2"/>
+        </module> -->
+
+        <!--
+          CommentsIndentation
+          ────────────────────
+          Yorumların çevresindeki kodla aynı girintide olmasını kontrol eder.
+          Yorum satırının sağ tarafındaki koda göre hizalı olmalı.
+        -->
+        <!-- <module name="CommentsIndentation"/> -->
+
+        <!--
+          NoLineWrap
+          ───────────
+          Belirtilen token'ların satır sonu yapılmamasını zorunlu kılar.
+          tokens: kontrol edilecek token tipleri (PACKAGE_DEF, IMPORT vb.)
+        -->
+        <!-- <module name="NoLineWrap"/> -->
+
+        <!--
+          OuterTypeFilename
+          ──────────────────
+          Kaynak dosya adının içindeki public sınıf adıyla eşleşmesini kontrol eder.
+          MyClass.java → public class MyClass {...}
+          (Java derleyicisi zaten bunu zorunlu kılar, Checkstyle daha erken tespit eder)
+        -->
+        <!-- <module name="OuterTypeFilename"/> -->
+
+        <!--
+          PackageAnnotation
+          ──────────────────
+          Tüm paket anotasyonlarının package-info.java dosyasında olmasını kontrol eder.
+          YANLIŞ: @Deprecated paket anotasyonu normal .java dosyasında.
+        -->
+        <!-- <module name="PackageAnnotation"/> -->
+
+        <!--
+          HexLiteralCase
+          ───────────────
+          Hexadecimal sabitlerin büyük harf kullanmasını zorunlu kılar.
+          YANLIŞ: 0xff3a  //  DOĞRU: 0xFF3A
+        -->
+        <!-- <module name="HexLiteralCase"/> -->
+
+        <!--
+          NumericalPrefixesInfixesSuffixesCharacterCase
+          ───────────────────────────────────────────────
+          Sayısal literallerdeki prefix (0x, 0b), infix (e, p) ve suffix (f, d, l)
+          karakterlerinin küçük harf olmasını zorunlu kılar.
+          YANLIŞ: 0XFF, 1.5E10, 100L  //  DOĞRU: 0xff, 1.5e10, 100l
+          (UpperEll ile çelişir — ikisi birlikte kullanılmaz.)
+        -->
+        <!-- <module name="NumericalPrefixesInfixesSuffixesCharacterCase"/> -->
+
+        <!--
+          TextBlockGoogleStyleFormatting
+          ───────────────────────────────
+          Java Text Block'larının Google Java Style Guide formatına uymasını kontrol eder.
+          """ kapanışı sonraki satırda, içerik uygun girintide olmalı (Java 15+).
+        -->
+        <!-- <module name="TextBlockGoogleStyleFormatting"/> -->
+
+        <!--
+          AvoidEscapedUnicodeCharacters
+          ──────────────────────────────
+          Unicode escape (\u221e gibi) kullanımını kontrol eder.
+          allowEscapesForControlCharacters: kontrol karakterleri için muafiyet
+          allowByTailComment: satır sonu yorumla açıklanmışsa muafiyet
+          YANLIŞ: String s = "\u0041";  //  DOĞRU: String s = "A";
+        -->
+        <!-- <module name="AvoidEscapedUnicodeCharacters">
+            <property name="allowEscapesForControlCharacters" value="true"/>
+            <property name="allowByTailComment" value="true"/>
+        </module> -->
+
+        <!--
+          SuppressWarnings
+          ─────────────────
+          @SuppressWarnings anotasyonunun hangi uyarıları bastıramayacağını belirtir.
+          format: yasaklanan suppressWarnings değeri (örn. "unchecked")
+          NOT: Bu kural aktifken @SuppressWarnings("all") yasaklanabilir.
+        -->
+        <!-- <module name="SuppressWarnings">
+            <property name="format" value="^((?!unchecked).)*$"/>
+        </module> -->
+
+        <!--
+          MissingOverrideOnRecordAccessor
+          ─────────────────────────────────
+          Açıkça tanımlanan record accessor metodlarının @Override anotasyonuna
+          sahip olmasını zorunlu kılar (Java 16+).
+        -->
+        <!-- <module name="MissingOverrideOnRecordAccessor"/> -->
+
+        <!--
+          AnnotationLocation
+          ───────────────────
+          Anotasyonların dil öğelerinin üzerinde doğru konumda olmasını kontrol eder.
+          allowSamelineSingleParameterlessAnnotation: parametresiz tek anotasyon aynı satırda?
+        -->
+        <!-- <module name="AnnotationLocation"/> -->
+
+        <!--
+          AnnotationOnSameLine
+          ─────────────────────
+          Anotasyonların hedefleriyle aynı satırda olmasını zorunlu kılar.
+          DOĞRU: @NotNull String name;
+        -->
+        <!-- <module name="AnnotationOnSameLine"/> -->
+
+        <!--
+          AnnotationUseStyle
+          ───────────────────
+          Anotasyon kullanım stilini kontrol eder.
+          elementStyle: compact/compact_no_array/expanded/ignore
+          closingParens: parantez kapama stili
+          trailingArrayComma: dizi değerinde sondaki virgül
+        -->
+        <!-- <module name="AnnotationUseStyle"/> -->
+
+    </module>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         11. HOLDER CHECKS
+             Bu modüller özel filtreler ile birlikte çalışır.
+             TreeWalker içinde veya dışında kullanılabilirler.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <!--
+      SuppressWarningsHolder
+      ───────────────────────
+      @SuppressWarnings anotasyonundan gelen bastırma bilgilerini toplar.
+      SuppressWarnings kuralıyla birlikte kullanılır.
+      Bu modül TreeWalker içine konur; Checker'a eklenen filtre ile birlikte çalışır.
+    -->
+    <!-- <module name="TreeWalker">
+        <module name="SuppressWarningsHolder"/>
+    </module>
+    <module name="SuppressWarningsFilter"/> -->
+
+</module>
